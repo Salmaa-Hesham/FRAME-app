@@ -24,7 +24,7 @@ Date:
 - Why the two routes select different interfaces:
 - A successful TCP connection from each node to another node:
 - `getent hosts frame.stage1.test` result:
-- `dig frame.stage1.test` result and why it can differ from `getent`:
+- `dig frame.stage1.test` result, the responding DNS server, and whether that server uses local `/etc/hosts` entries:
 - How the chosen static addresses avoid the VirtualBox DHCP pool:
 - Evidence that SSH and external package/DNS access still work:
 

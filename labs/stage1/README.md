@@ -153,7 +153,18 @@ dig +short example.com
 dig frame.stage1.test
 ```
 
-`getent` uses the system name-service configuration, including `/etc/hosts`. `dig` queries DNS and does not consult that file. You have not created a DNS zone for `stage1.test`, so a DNS failure for that name can coexist with successful `getent` and curl resolution. This is an intended observation, not a reason to replace your DNS servers.
+`getent` uses the system name-service configuration, including `/etc/hosts`. `dig` itself sends a DNS query rather than reading that file. However, Ubuntu's local DNS stub at `127.0.0.53` is provided by systemd-resolved, which normally reads `/etc/hosts` too. Consequently, `dig frame.stage1.test` can succeed through that stub after you configure the local alias, even though no external DNS zone exists. A resolver without that local mapping may instead return NXDOMAIN. Inspect the `SERVER` line and local mappings before interpreting the result; do not replace your DNS servers to force either outcome. See [systemd-resolved's hosts-file behavior](https://www.freedesktop.org/software/systemd/man/latest/resolved.conf.html#ReadEtcHosts=).
+
+Every node must resolve all three peer names and the lab alias to the approved host-only addresses. To identify missing mappings unambiguously, label the individual lookups:
+
+```bash
+for LAB_NAME in master worker1 worker2 frame.stage1.test; do
+  printf '%s: ' "$LAB_NAME"
+  getent ahostsv4 "$LAB_NAME" || printf 'NOT RESOLVED\n'
+done
+```
+
+The STREAM, DGRAM, and RAW rows refer to socket types, not three different IP addresses. A `getent` result is a name-to-address mapping; verify actual NIC assignments separately with `ip -br -4 address`. Inconsistent or stale hosts-file entries can otherwise look like network-address problems.
 
 ### 5. Verify routes, SSH, time, and peer connectivity
 
