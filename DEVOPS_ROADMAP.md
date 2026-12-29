@@ -4,7 +4,11 @@ Goal: prepare for international remote DevOps roles while operating FRAME, the V
 
 ## How to track progress
 
-Change `- [ ]` to `- [x]` when you finish an item. You can edit this file directly, or copy its contents into a GitHub issue to tick the boxes there. Commit progress updates with short notes about what you learned.
+For clickable checkboxes, open the [interactive roadmap](http://127.0.0.1:5174/roadmap.html) while the frontend preview is running. You can also open [roadmap.html](frontend/public/roadmap.html) directly in your browser; it works offline. Progress saves in the browser at the address you use. Use Export progress and Import progress to move your checklist between browsers, devices, or addresses.
+
+Markdown previews display disabled checkboxes. To track progress in this file instead, change `- [ ]` to `- [x]` in the source, or copy the checklist into a GitHub issue. Browser progress is separate from this Markdown file and does not sync to GitHub. Commit Markdown progress updates with short notes about what you learned.
+
+After editing the stages or tasks below, run `python scripts/sync_roadmap.py` from the repository root to update the browser version. Existing browser progress is preserved for unchanged task text within the same stage.
 
 All boxes start unchecked because your completed courses and independent practice have not been confirmed. Existing application code, Dockerfiles, and starter CI are learning material; review and operate them yourself before marking the related tasks complete.
 
