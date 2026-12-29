@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>DevOps roadmap · FRAME</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        color: #203b37;
+        background: #f6f7f2;
+        font-synthesis: none;
+        --green: #146d56;
+        --muted: #5e7068;
+        --line: #dce4db;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select,
+      input[type='checkbox'] {
+        cursor: pointer;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: #084530;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #a36a13;
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .skip-link {
+        position: absolute;
+        left: 20px;
+        top: -70px;
+        padding: 12px;
+        background: white;
+        z-index: 10;
+      }
+      .skip-link:focus {
+        top: 12px;
+      }
+      .topbar {
+        max-width: 1264px;
+        margin: auto;
+        padding: 25px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+      }
+      .brand span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-left: 16px;
+        color: var(--muted);
+      }
+      .local {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .local::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4a8c61;
+        margin-right: 8px;
+      }
+      .page {
+        max-width: 1264px;
+        margin: auto;
+        padding: 48px 32px 60px;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 54px;
+        align-items: center;
+        margin-bottom: 34px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--green);
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -1.9px;
+        margin: 12px 0 16px;
+      }
+      .intro-copy {
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 520px;
+        margin: 0;
+      }
+      .progress-card {
+        background: #e9f0e3;
+        border: 1px solid #d5e0cc;
+        border-radius: 18px;
+        padding: 25px;
+      }
+      .progress-top,
+      .progress-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+      }
+      .progress-top > span {
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      #percentage {
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      progress {
+        display: block;
+        appearance: none;
+        width: 100%;
+        height: 8px;
+        border: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 17px 0 14px;
+        background: #d1dfc8;
+      }
+      progress::-webkit-progress-bar {
+        background: #d1dfc8;
+      }
+      progress::-webkit-progress-value {
+        background: var(--green);
+        border-radius: 10px;
+      }
+      progress::-moz-progress-bar {
+        background: var(--green);
+        border-radius: 10px;
+      }
+      .progress-bottom {
+        font-size: 12px;
+        color: #42594a;
+        flex-wrap: wrap;
+      }
+      .milestone {
+        background: #fff9e9;
+        border: 1px solid #eaddbc;
+        border-radius: 12px;
+        padding: 17px 20px;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0 0 32px;
+        color: #62512b;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 228px minmax(0, 1fr);
+        gap: 34px;
+        align-items: start;
+      }
+      .sidebar {
+        position: sticky;
+        top: 24px;
+      }
+      .sidebar h2 {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        margin: 0 0 14px 10px;
+      }
+      .stage-nav {
+        display: grid;
+        gap: 3px;
+      }
+      .stage-nav a {
+        color: #435c51;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .stage-nav a:hover,
+      .stage-nav a.complete {
+        background: #e6eee1;
+      }
+      .nav-number {
+        display: grid;
+        place-items: center;
+        min-width: 25px;
+        height: 25px;
+        border: 1px solid #cedac8;
+        border-radius: 50%;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .stage-nav a.complete .nav-number {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      .sidebar-note {
+        margin-top: 24px;
+        border-top: 1px solid var(--line);
+        padding: 17px 10px 0;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .search {
+        flex: 1 1 230px;
+        min-width: 0;
+      }
+      input[type='search'],
+      select,
+      .button {
+        border: 1px solid #cbd7c8;
+        background: white;
+        border-radius: 9px;
+        padding: 10px 12px;
+        color: #2b473c;
+        font-size: 12px;
+        min-height: 41px;
+      }
+      input[type='search'] {
+        width: 100%;
+        cursor: text;
+      }
+      input::placeholder {
+        color: #6b7b72;
+        opacity: 1;
+      }
+      .button:hover {
+        border-color: var(--green);
+        background: #f2f6ee;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .status-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 12px 0 19px;
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      #save-status[data-error='true'] {
+        color: #96370d;
+        font-weight: 600;
+      }
+      #notice {
+        font-size: 13px;
+        line-height: 1.6;
+        background: #edf3e7;
+        border: 1px solid #d2dfc6;
+        padding: 12px 16px;
+        border-radius: 9px;
+        margin: 0 0 18px;
+      }
+      #notice[data-error='true'] {
+        color: #873711;
+        background: #fff0e7;
+        border-color: #efc3a9;
+      }
+      .stage-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .stage-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 23px 25px 18px;
+        border-bottom: 1px solid #edf0e9;
+      }
+      .stage-number {
+        font-size: 10px;
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 1.7px;
+        font-weight: 700;
+      }
+      .stage-heading h2 {
+        font-size: 20px;
+        line-height: 1.35;
+        letter-spacing: -0.45px;
+        margin: 6px 0;
+      }
+      .target {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .stage-count {
+        border: 1px solid #dae4d4;
+        border-radius: 7px;
+        padding: 5px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+        margin-top: 2px;
+        color: var(--muted);
+      }
+      .stage-count.complete {
+        color: var(--green);
+        background: #eaf3e4;
+        border-color: #bfd5b2;
+      }
+      .tasks {
+        list-style: none;
+        margin: 0;
+        padding: 8px 13px;
+      }
+      .task {
+        border-radius: 9px;
+      }
+      .task + .task {
+        border-top: 1px solid #f0f2ed;
+      }
+      .task label {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 12px;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .task label:hover {
+        background: #f6f9f2;
+        border-radius: 9px;
+      }
+      .task input {
+        accent-color: var(--green);
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        margin: 3px 0 0;
+      }
+      .task.done {
+        background: #f3f7ef;
+      }
+      .task.done .task-text {
+        color: #61725e;
+      }
+      .task.done .task-text a {
+        color: #526d46;
+      }
+      .task-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      code {
+        background: #edf1e9;
+        color: #344e3e;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-size: 0.92em;
+      }
+      .stage-notes {
+        background: #fafbf7;
+        border-top: 1px solid #edf0e9;
+        padding: 15px 25px;
+        color: #51644f;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .stage-notes p {
+        margin: 0;
+      }
+      .stage-notes p + p {
+        margin-top: 10px;
+      }
+      .empty {
+        border: 1px dashed #cbd6c4;
+        border-radius: 14px;
+        padding: 40px 24px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+      }
+      .extras {
+        border-top: 1px solid var(--line);
+        margin-top: 30px;
+        padding-top: 12px;
+      }
+      .extras summary {
+        font-size: 13px;
+        padding: 16px 0;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .extras p,
+      .extras li {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+      }
+      .extras ul {
+        padding-left: 20px;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 24px;
+        line-height: 1.8;
+      }
+      @media (max-width: 1000px) {
+        .intro {
+          gap: 30px;
+        }
+        .workspace {
+          grid-template-columns: 190px minmax(0, 1fr);
+          gap: 22px;
+        }
+        .stage-heading {
+          padding: 21px 20px 16px;
+        }
+      }
+      @media (max-width: 760px) {
+        .topbar {
+          padding: 20px;
+        }
+        .page {
+          padding: 30px 20px 40px;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          margin-bottom: 22px;
+        }
+        h1 {
+          letter-spacing: -1px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .sidebar {
+          position: static;
+        }
+        .stage-nav {
+          display: flex;
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+        .stage-nav a {
+          padding: 4px;
+        }
+        .stage-nav .nav-title {
+          display: none;
+        }
+        .nav-number {
+          width: 31px;
+          height: 31px;
+        }
+        .sidebar h2 {
+          margin-left: 0;
+        }
+        .sidebar-note {
+          display: none;
+        }
+        .milestone {
+          margin-bottom: 24px;
+        }
+      }
+      @media (max-width: 420px) {
+        .page {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        .brand span {
+          margin-left: 8px;
+          font-size: 9px;
+        }
+        .local {
+          font-size: 10px;
+        }
+        .stage-heading {
+          padding: 18px 16px 14px;
+          gap: 10px;
+        }
+        .stage-heading h2 {
+          font-size: 18px;
+        }
+        .stage-notes {
+          padding: 14px 18px;
+        }
+        .tasks {
+          padding: 6px;
+        }
+        .task label {
+          padding: 12px 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#checklist">Skip to checklist</a>
+    <header class="topbar">
+      <div class="brand">
+        FRAME
+        <span>LEARNING LAB</span>
+      </div>
+      <span class="local">Saved on this browser</span>
+    </header>
+    <main class="page">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">International remote roles</div>
+          <h1>Your DevOps roadmap</h1>
+          <p class="intro-copy">
+            Follow the courses. Practise on FRAME. Check off each task as you learn to build, deploy, and
+            operate the platform.
+          </p>
+        </div>
+        <section class="progress-card" aria-label="Overall progress">
+          <div class="progress-top">
+            <span>Your progress</span>
+            <strong id="percentage">0%</strong>
+          </div>
+          <progress id="overall-progress" max="100" value="0" aria-label="Tasks completed"></progress>
+          <div class="progress-bottom">
+            <span id="task-progress">Loading tasks…</span>
+            <span id="stage-progress"></span>
+          </div>
+        </section>
+      </div>
+      <p class="milestone">
+        <strong>Put your learning into practice:</strong>
+        prepare the repository after Stage 3. Start the main infrastructure project after Stage 5. Stage 6
+        builds images on GitHub; Terraform starts in Stage 8.
+      </p>
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Roadmap stages">
+          <h2>Your stages</h2>
+          <nav id="stage-nav" class="stage-nav" aria-label="Jump to a stage"></nav>
+          <p class="sidebar-note">
+            <strong>Make it yours.</strong>
+            <br />
+            Work in order and practise alongside the videos. Exams are optional. Check a task when you can
+            explain and demonstrate it.
+          </p>
+        </aside>
+        <div id="checklist">
+          <div class="toolbar" role="search" aria-label="Filter roadmap tasks">
+            <label class="search">
+              <span class="sr-only">Search stages and tasks</span>
+              <input id="search" type="search" placeholder="Search courses, tools, or tasks…" />
+            </label>
+            <label>
+              <span class="sr-only">Task status</span>
+              <select id="filter">
+                <option value="all">All tasks</option>
+                <option value="remaining">Remaining</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+            <button type="button" class="button" id="export">Export progress</button>
+            <button type="button" class="button" id="import">Import progress</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden />
+          </div>
+          <div class="status-row">
+            <span id="visible-count"></span>
+            <span id="save-status" role="status" aria-live="polite">
+              Progress saves automatically in this browser.
+            </span>
+          </div>
+          <p id="notice" role="status" aria-live="polite" hidden></p>
+          <div id="stages"></div>
+          <p id="empty" class="empty" hidden>
+            No tasks match this filter. Try another search or choose All tasks.
+          </p>
+          <div id="extras" class="extras"></div>
+          <footer>
+            Progress is stored on this browser and address. Export a backup before changing browser, device,
+            or address. Checkbox changes do not edit the Markdown file or sync to GitHub.
+          </footer>
+        </div>
+      </div>
+      <noscript>
+        <p>
+          Enable JavaScript to use this checklist. The Markdown version remains available in
+          DEVOPS_ROADMAP.md.
+        </p>
+      </noscript>
+    </main>
+    <!-- prettier-ignore -->
+    <script id="roadmap-data" type="application/json">
+{
+  "stages": [
+    {
+      "number": 1,
+      "title": "Networking and application fundamentals",
+      "target": "strong fundamentals.",
+      "tasks": [
+        {
+          "id": "s1-91697c09de4c",
+          "text": "Complete [DevOps Pre-Requisite Course](https://kodekloud.com/courses/devops-pre-requisite-course/), including its labs.",
+          "done": false
+        },
+        {
+          "id": "s1-b9881aa0f2f8",
+          "text": "Complete [12 Factor App](https://kodekloud.com/courses/12-factor-app/).",
+          "done": false
+        },
+        {
+          "id": "s1-e201b3f0deef",
+          "text": "Explain IP addresses, subnets, routing, ports, DNS, HTTP/HTTPS, TLS, and reverse proxies.",
+          "done": false
+        },
+        {
+          "id": "s1-7f3afedaae1e",
+          "text": "Use `curl`, `ss`, `ip`, and `dig` or `nslookup` to investigate a connection problem in a Linux lab.",
+          "done": false
+        },
+        {
+          "id": "s1-ffd26758cb3e",
+          "text": "Draw FRAME's request flow: browser, frontend, API, PostgreSQL; add Redis, worker, scheduler, and migration job and explain each role.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Ready to move on: you can distinguish an application error from a DNS, connectivity, or port problem."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Linux administration",
+      "target": "deep.",
+      "tasks": [
+        {
+          "id": "s2-c862183bf3a1",
+          "text": "Complete [Linux Basics](https://kodekloud.com/courses/the-linux-basics-course/).",
+          "done": false
+        },
+        {
+          "id": "s2-32e94d799a31",
+          "text": "Study the users, permissions, processes, services, networking, storage, and troubleshooting sections of [Linux Foundation Certified System Administrator](https://kodekloud.com/courses/linux-foundation-certified-system-administrator-lfcs).",
+          "done": false
+        },
+        {
+          "id": "s2-0b705d33b9a8",
+          "text": "Use SSH keys to connect to a VirtualBox VM; practise users, groups, ownership, permissions, and `sudo`.",
+          "done": false
+        },
+        {
+          "id": "s2-bf190b01d65a",
+          "text": "Install a package, manage a service with `systemctl`, and investigate its logs with `journalctl`.",
+          "done": false
+        },
+        {
+          "id": "s2-990409d81c5b",
+          "text": "Diagnose a stopped service, an occupied port, and disk usage in a disposable lab.",
+          "done": false
+        },
+        {
+          "id": "s2-c85e371475a1",
+          "text": "Record each VM's actual OS, IP address, hostname, and SSH connection command in your lab notes.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Ready to move on: you can administer a Linux VM from the terminal and explain why a service failed to start."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Git and GitHub",
+      "target": "deep Git; working GitHub.",
+      "tasks": [
+        {
+          "id": "s3-a4d446aa76d8",
+          "text": "Complete [Git for Beginners](https://kodekloud.com/courses/git-for-beginners/).",
+          "done": false
+        },
+        {
+          "id": "s3-1c9cf9805cfc",
+          "text": "Study repository collaboration, pull requests, issues, and access controls in [GitHub Foundations](https://kodekloud.com/courses/github-foundation-certification).",
+          "done": false
+        },
+        {
+          "id": "s3-417a44c39b83",
+          "text": "Practise branches, useful commits, pull requests, merge conflicts, and reverting a change.",
+          "done": false
+        },
+        {
+          "id": "s3-786b98e5df33",
+          "text": "Create the FRAME GitHub repository with `streaming-platform/` as its repository root so `.github/workflows/` is at the top level.",
+          "done": false
+        },
+        {
+          "id": "s3-2a212b5fa0a0",
+          "text": "Check ignored files before the first push: keep `.env`, credentials, local databases, dependencies, and generated build output out of Git.",
+          "done": false
+        },
+        {
+          "id": "s3-943df1263bb2",
+          "text": "Add the architecture diagram and use a pull request for a small documentation change.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: your repository and collaboration workflow are ready. Begin keeping evidence of your work here."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Bash and Python automation",
+      "target": "strong practical Bash; working Python.",
+      "tasks": [
+        {
+          "id": "s4-6abf0f7e6a50",
+          "text": "Complete [Shell Scripts for Beginners](https://kodekloud.com/courses/shell-scripts-for-beginners/).",
+          "done": false
+        },
+        {
+          "id": "s4-b50e41e12fac",
+          "text": "Complete [Python Basics](https://kodekloud.com/courses/python-basics).",
+          "done": false
+        },
+        {
+          "id": "s4-971920e63fd1",
+          "text": "Practise arguments, environment variables, quoting, loops, functions, exit codes, and error handling.",
+          "done": false
+        },
+        {
+          "id": "s4-ef0cdadbe17b",
+          "text": "Write a script that checks FRAME's health endpoint and exits unsuccessfully when the service is unavailable.",
+          "done": false
+        },
+        {
+          "id": "s4-274a899ae85a",
+          "text": "Write a small Python utility that reads JSON or application logs and prints a useful summary.",
+          "done": false
+        },
+        {
+          "id": "s4-bf16b8d57df8",
+          "text": "Document how to run your scripts and demonstrate both success and failure cases.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Ready to move on: you can automate a repeatable task and make failures visible to whoever runs it."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Docker \u2014 start the main infrastructure project",
+      "target": "deep.",
+      "tasks": [
+        {
+          "id": "s5-fc894f52267c",
+          "text": "Complete [Docker Training Course for the Absolute Beginner](https://kodekloud.com/courses/docker-training-course-for-the-absolute-beginner).",
+          "done": false
+        },
+        {
+          "id": "s5-1ed57199d31e",
+          "text": "Explain images, containers, registries, layers, build context, ports, networks, volumes, and runtime configuration.",
+          "done": false
+        },
+        {
+          "id": "s5-3fb99b8c6b5a",
+          "text": "Review and build FRAME's frontend and backend images; explain the build and runtime stages and what each image contains.",
+          "done": false
+        },
+        {
+          "id": "s5-266676b800e8",
+          "text": "Run API, worker, scheduler, and migration commands from the same backend image; explain why these roles share an image.",
+          "done": false
+        },
+        {
+          "id": "s5-385735cbef41",
+          "text": "Run the application with PostgreSQL and Redis on a Linux VM using container networking and persistent volumes. Compose is optional for this exercise.",
+          "done": false
+        },
+        {
+          "id": "s5-4344368aef1f",
+          "text": "Verify sign-in, saved lists, playback progress, asynchronous worker processing, and persistence after containers are recreated.",
+          "done": false
+        },
+        {
+          "id": "s5-79b63b776a54",
+          "text": "Practise logs, inspection, failed startup diagnosis, and image optimization; record image sizes before and after a meaningful change.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: you can build and operate the containerized application manually. Continue implementing after every following stage."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Continuous integration with GitHub Actions",
+      "target": "deep pipeline fundamentals and GitHub Actions; familiar Jenkins.",
+      "tasks": [
+        {
+          "id": "s6-e961ddbc8fbf",
+          "text": "Study [GitHub Actions Certification](https://kodekloud.com/courses/github-actions-certification/), focusing first on triggers, runners, jobs, steps, dependencies, caches, permissions, and secrets.",
+          "done": false
+        },
+        {
+          "id": "s6-4a04f922796e",
+          "text": "Review FRAME's starter CI; run frontend checks and backend tests against a temporary PostgreSQL service in GitHub Actions.",
+          "done": false
+        },
+        {
+          "id": "s6-e30c2638dc9b",
+          "text": "Build both Docker images on pull requests; publish images after successful checks on your chosen trusted branch or release event.",
+          "done": false
+        },
+        {
+          "id": "s6-2c79cf1c30b8",
+          "text": "Publish to GitHub Container Registry with commit-based tags and record the resulting image digests.",
+          "done": false
+        },
+        {
+          "id": "s6-f1b380f0a54a",
+          "text": "Use minimal token permissions, pin third-party actions to reviewed commit SHAs, and prevent untrusted pull requests from publishing images or accessing deployment secrets.",
+          "done": false
+        },
+        {
+          "id": "s6-168ca6444595",
+          "text": "Deliberately break a test in a practice branch, inspect the failed workflow, fix it, and confirm publishing is blocked when checks fail.",
+          "done": false
+        },
+        {
+          "id": "s6-f38ab7d83f5f",
+          "text": "Manually pull a published version onto your VM and run it; demonstrate returning to a previous version.",
+          "done": false
+        },
+        {
+          "id": "s6-277b13313c81",
+          "text": "Study the controller/agent and pipeline basics in [Jenkins for Beginners](https://kodekloud.com/courses/jenkins-for-beginners) to recognise an alternative CI system.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: a code change automatically produces tested, published images. GitHub supplies the build runner; you do not need Terraform, AWS infrastructure, or Kubernetes for this checkpoint. Automated deployment can come later."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "AWS fundamentals",
+      "target": "strong working knowledge of one cloud.",
+      "tasks": [
+        {
+          "id": "s7-fef8d33961c2",
+          "text": "Complete [Crash Course: AWS Basics](https://kodekloud.com/courses/crash-course-aws-basics).",
+          "done": false
+        },
+        {
+          "id": "s7-73156a4315a6",
+          "text": "Study IAM, VPC, EC2, load balancing, S3, ECR, RDS, DNS, availability, and monitoring in [AWS Solutions Architect Associate](https://kodekloud.com/courses/aws-solutions-architect-associate-certification). Check your subscription access first.",
+          "done": false
+        },
+        {
+          "id": "s7-6af4a7ad25c2",
+          "text": "Explain public/private subnets, routes, security groups, IAM roles, and the difference between running PostgreSQL yourself and using RDS.",
+          "done": false
+        },
+        {
+          "id": "s7-4632608220e2",
+          "text": "Configure account MFA, restricted access, and billing alerts before creating resources; understand that alerts do not impose a hard spending cap.",
+          "done": false
+        },
+        {
+          "id": "s7-88ed0595b309",
+          "text": "Deploy a small, manually configured FRAME cloud lab using your published images and draw its architecture.",
+          "done": false
+        },
+        {
+          "id": "s7-7a9d841a3acf",
+          "text": "Document the resources, configuration, costs, and cleanup steps; remove resources that are no longer needed.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: you understand the infrastructure you will automate. Keep VirtualBox as your regular local lab."
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Terraform",
+      "target": "deep.",
+      "tasks": [
+        {
+          "id": "s8-1670c4a9dfc1",
+          "text": "Complete [Terraform Basics Training Course](https://kodekloud.com/courses/terraform-basics-training-course).",
+          "done": false
+        },
+        {
+          "id": "s8-698ac05bcbcc",
+          "text": "Use [Terraform Associate 004](https://kodekloud.com/courses/hashicorp-certified-terraform-associate-004) to fill gaps in state, backends, modules, imports, and change management.",
+          "done": false
+        },
+        {
+          "id": "s8-d4806d3aeb58",
+          "text": "Codify the small AWS lab from Stage 7 using variables, outputs, provider version constraints, and reusable modules where useful.",
+          "done": false
+        },
+        {
+          "id": "s8-8e57e805d556",
+          "text": "Configure protected remote state and locking; keep state and credentials out of the repository.",
+          "done": false
+        },
+        {
+          "id": "s8-0aa4535af468",
+          "text": "Practise `fmt`, `validate`, `plan`, `apply`, import, drift detection, and controlled destruction in the lab.",
+          "done": false
+        },
+        {
+          "id": "s8-3193259c830e",
+          "text": "Recreate the lab from code and demonstrate that another plan has no unexpected changes.",
+          "done": false
+        },
+        {
+          "id": "s8-5f05a7b09312",
+          "text": "Add Terraform validation and plan review to CI, with a controlled apply process.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: the cloud infrastructure is reproducible. Terraform manages infrastructure; your image build pipeline remains useful independently."
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Ansible",
+      "target": "strong working knowledge.",
+      "tasks": [
+        {
+          "id": "s9-603073a2c0a7",
+          "text": "Complete [Ansible Basics](https://kodekloud.com/courses/ansible-for-the-absolute-beginners-course).",
+          "done": false
+        },
+        {
+          "id": "s9-f92dbf3435b0",
+          "text": "Practise inventory, SSH access, modules, variables, templates, handlers, and roles.",
+          "done": false
+        },
+        {
+          "id": "s9-2adf78be9e67",
+          "text": "Automate a common baseline across your VirtualBox VMs: required packages, users, time synchronization, and selected service settings.",
+          "done": false
+        },
+        {
+          "id": "s9-2e03b2678e7a",
+          "text": "Keep secrets outside plaintext inventory and playbooks; practise Ansible Vault or an appropriate secret source.",
+          "done": false
+        },
+        {
+          "id": "s9-27947ff7df38",
+          "text": "Run the playbook again and explain any changes; make routine configuration tasks idempotent.",
+          "done": false
+        },
+        {
+          "id": "s9-1b7f5fe53a70",
+          "text": "Rebuild a disposable VM's configuration using your playbooks and document the process.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: Terraform creates cloud resources, while Ansible configures the Linux systems you manage. Managed services may reduce how much host configuration you need."
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Kubernetes",
+      "target": "progressively deep.",
+      "tasks": [
+        {
+          "id": "s10-5309ac2f3070",
+          "text": "Complete [Kubernetes for the Absolute Beginners](https://kodekloud.com/courses/kubernetes-for-the-absolute-beginners-hands-on-tutorial).",
+          "done": false
+        },
+        {
+          "id": "s10-9a37e6f9f81e",
+          "text": "Study and practise the workload, networking, storage, security, maintenance, and troubleshooting sections of [CKA](https://kodekloud.com/courses/cka-certification-course-certified-kubernetes-administrator/).",
+          "done": false
+        },
+        {
+          "id": "s10-54bf63f84e37",
+          "text": "Build a three-node VirtualBox cluster and explain the control plane, kubelet, container runtime, CNI, and cluster DNS.",
+          "done": false
+        },
+        {
+          "id": "s10-b0244a3a747d",
+          "text": "Deploy frontend, API, and worker Deployments; run migrations as a release Job and keep one active scheduler.",
+          "done": false
+        },
+        {
+          "id": "s10-30bbca65ea04",
+          "text": "Expose application workloads through Services and configure your chosen F5 NGINX Ingress Controller with hostname routing and TLS.",
+          "done": false
+        },
+        {
+          "id": "s10-e084c6496c3d",
+          "text": "Configure PostgreSQL and Redis persistence for the lab; understand the storage provisioner, backups, and recovery limitations.",
+          "done": false
+        },
+        {
+          "id": "s10-732dd6503318",
+          "text": "Add configuration, secret handling, probes, resource requests and limits, and appropriate workload identities/RBAC.",
+          "done": false
+        },
+        {
+          "id": "s10-dce748c6656a",
+          "text": "Practise rolling updates, rollback, failed image pulls, unhealthy Pods, DNS failures, and a node drain; choose deployment strategies that fit each role.",
+          "done": false
+        },
+        {
+          "id": "s10-e2a14511126e",
+          "text": "Verify a migration completes before the new application release and explain backward-compatible schema changes.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: FRAME runs on Kubernetes using images built in Stage 6. API replicas share database-backed sessions; the scheduler has a strategy that avoids overlapping instances during normal updates.",
+        "Controller note: use the maintained F5 NGINX Ingress Controller selected for this project. The retired community `ingress-nginx` controller is a different project. See the [NGINX Kubernetes projects](https://kubernetes.nginx.org/)."
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Helm",
+      "target": "working.",
+      "tasks": [
+        {
+          "id": "s11-6b68f848ee37",
+          "text": "Complete [Helm for Beginners](https://kodekloud.com/courses/helm-for-beginners/).",
+          "done": false
+        },
+        {
+          "id": "s11-2f9fae0ce78a",
+          "text": "Package FRAME's Kubernetes resources into a chart with documented values and sensible defaults.",
+          "done": false
+        },
+        {
+          "id": "s11-eb339a7b7dd4",
+          "text": "Separate environment configuration from templates and keep real secrets outside committed values files.",
+          "done": false
+        },
+        {
+          "id": "s11-d503fd335249",
+          "text": "Practise linting, rendering, installation, upgrades, release history, and rollback.",
+          "done": false
+        },
+        {
+          "id": "s11-6862e319215b",
+          "text": "Deploy the same chart into two namespaces with different values and document the migration process.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: you can repeat application installations and review the resources a chart will create."
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Monitoring, alerting, and recovery",
+      "target": "deep practical monitoring; working Grafana and recovery operations.",
+      "tasks": [
+        {
+          "id": "s12-b774f8d56bbc",
+          "text": "Study [Prometheus Certified Associate](https://kodekloud.com/courses/prometheus-certified-associate-pca/), including PromQL, Grafana, Alertmanager, and Kubernetes monitoring.",
+          "done": false
+        },
+        {
+          "id": "s12-1151bcfa23f1",
+          "text": "Monitor cluster/node health, Pods, CPU, memory, restarts, and storage; add suitable application metrics or exporters for request rate, latency, errors, and worker processing.",
+          "done": false
+        },
+        {
+          "id": "s12-94070e255bb4",
+          "text": "Build a Grafana dashboard and define one user-facing service objective with measurable indicators.",
+          "done": false
+        },
+        {
+          "id": "s12-258c0cd7304d",
+          "text": "Configure and deliberately trigger alerts for unavailability and elevated errors; write the response steps.",
+          "done": false
+        },
+        {
+          "id": "s12-dac666b46701",
+          "text": "Use FRAME's request IDs and logs to investigate a failed request; learn the distinction between metrics, logs, and traces.",
+          "done": false
+        },
+        {
+          "id": "s12-0172aa877526",
+          "text": "Create a PostgreSQL backup and restore it into a separate test database; verify application data after restoration.",
+          "done": false
+        },
+        {
+          "id": "s12-990c50ab2363",
+          "text": "Run a controlled failure exercise and record what happened, how you detected it, and how you recovered.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: you can detect a problem, investigate it, and demonstrate recovery. A persistent volume alone is not a backup."
+      ]
+    },
+    {
+      "number": 13,
+      "title": "GitOps with Argo CD",
+      "target": "working.",
+      "tasks": [
+        {
+          "id": "s13-a61bc8bb52fb",
+          "text": "Complete [GitOps with ArgoCD](https://kodekloud.com/courses/argocd/).",
+          "done": false
+        },
+        {
+          "id": "s13-550b52e4dc4f",
+          "text": "Store the chart or deployment configuration in Git and connect Argo CD to the repository and target cluster.",
+          "done": false
+        },
+        {
+          "id": "s13-ed97bfc951bc",
+          "text": "Keep CI responsible for testing/building/publishing images; use a reviewed configuration change to select the image version Argo CD deploys.",
+          "done": false
+        },
+        {
+          "id": "s13-f26f9927ee2a",
+          "text": "Practise sync, health inspection, drift detection, and controlled promotion between environments.",
+          "done": false
+        },
+        {
+          "id": "s13-56e6a40c8480",
+          "text": "Recover a failed release by reverting the desired configuration in Git and verifying Argo CD reconciles it.",
+          "done": false
+        },
+        {
+          "id": "s13-07bb4b30c789",
+          "text": "Document repository access, cluster permissions, secret handling, and the migration release process.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Project checkpoint: Git records the desired application version and Argo CD reconciles the cluster to it."
+      ]
+    },
+    {
+      "number": 14,
+      "title": "DevSecOps and portfolio evidence",
+      "target": "working security practices and clear operational communication.",
+      "tasks": [
+        {
+          "id": "s14-10792f3ee0e9",
+          "text": "Study the relevant CI, container, and Kubernetes security sections of [DevSecOps](https://kodekloud.com/courses/devsecops/).",
+          "done": false
+        },
+        {
+          "id": "s14-ec7a472df551",
+          "text": "Add dependency, image vulnerability, and secret scanning; document how findings are reviewed and fixed.",
+          "done": false
+        },
+        {
+          "id": "s14-4a8d0b0c2f43",
+          "text": "Review non-root containers, capabilities, image provenance, RBAC, network policies, and secret rotation; verify your CNI enforces any network policies you rely on.",
+          "done": false
+        },
+        {
+          "id": "s14-7ac82ce78166",
+          "text": "Perform a controlled deployment and recovery demonstration, including database recovery and returning to a previous application version.",
+          "done": false
+        },
+        {
+          "id": "s14-7b74c4efc4cc",
+          "text": "Write an English README with architecture diagrams, setup instructions, release steps, troubleshooting notes, and one incident report.",
+          "done": false
+        },
+        {
+          "id": "s14-26bf57461d0b",
+          "text": "Document measured limits, costs, security decisions, and improvements you would make for a production deployment.",
+          "done": false
+        },
+        {
+          "id": "s14-842872db6b34",
+          "text": "Record a short demo and use the project to explain a real problem, your investigation, the change, and the evidence that it worked.",
+          "done": false
+        }
+      ],
+      "notes": [
+        "Security starts in Stage 1; this stage brings the controls together after you understand the platform.",
+        "Project checkpoint: you have a reproducible platform and can explain how you build, deploy, observe, secure, and recover it. Describe its measured capabilities honestly; it remains a learning platform rather than evidence of Netflix-scale operations."
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Keep for later",
+      "paragraphs": [
+        "These topics are optional follow-ups once the main workflow is comfortable:"
+      ],
+      "items": [
+        "Istio and service-mesh internals.",
+        "Go development and Kubernetes operators.",
+        "A second cloud provider.",
+        "Advanced Jenkins, GitLab CI, or Azure DevOps specialization.",
+        "Advanced certification preparation beyond the practical sections used above."
+      ]
+    },
+    {
+      "title": "Course access and references",
+      "paragraphs": [
+        "This checklist carries forward the agreed roadmap for international remote roles; it is not a statistical ranking of tools. Course links point to KodeKloud. Its [course catalog](https://kodekloud.com/courses) and [plan comparison](https://support.kodekloud.com/difference-between-kodekloud-plans) explain availability. The AWS Solutions Architect Associate course and cloud playgrounds are listed as Pro features; confirm access before scheduling them. You can continue Linux, containers, and Kubernetes practice in VirtualBox.",
+        "For Stage 6, see GitHub's [hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners) and [publishing Docker images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) guides. For Stage 8, see [Terraform's role](https://developer.hashicorp.com/terraform/intro)."
+      ],
+      "items": []
+    }
+  ]
+}
+</script>
+    <script>
+      ;(() => {
+        'use strict'
+        const data = JSON.parse(document.getElementById('roadmap-data').textContent)
+        const storageKey = 'frame-devops-roadmap-v1'
+        const tasks = data.stages.flatMap((stage) => stage.tasks)
+        const taskIds = new Set(tasks.map((task) => task.id))
+        const taskElements = new Map()
+        const stageElements = new Map()
+        const search = document.getElementById('search')
+        const filter = document.getElementById('filter')
+        const saveStatus = document.getElementById('save-status')
+        let overrides = {}
+        let storageError = ''
+
+        function validateProgress(value) {
+          if (
+            !value ||
+            typeof value !== 'object' ||
+            value.kind !== 'frame-devops-roadmap-progress' ||
+            value.version !== 1 ||
+            !value.tasks ||
+            typeof value.tasks !== 'object' ||
+            Array.isArray(value.tasks)
+          ) {
+            throw new Error('Choose a progress JSON file exported from this roadmap.')
+          }
+          const entries = Object.entries(value.tasks)
+          if (entries.some(([, done]) => typeof done !== 'boolean'))
+            throw new Error('The progress file contains invalid task values.')
+          const known = entries.filter(([id]) => taskIds.has(id))
+          if (!known.length && entries.length)
+            throw new Error('This backup has no tasks matching this roadmap.')
+          return Object.fromEntries(known)
+        }
+
+        try {
+          const stored = localStorage.getItem(storageKey)
+          if (stored) overrides = validateProgress(JSON.parse(stored))
+        } catch {
+          storageError = 'Saved progress could not be loaded. Export a backup after making changes.'
+        }
+
+        const done = (task) => (Object.hasOwn(overrides, task.id) ? overrides[task.id] : task.done)
+        function payload() {
+          return {
+            kind: 'frame-devops-roadmap-progress',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            tasks: Object.fromEntries(tasks.map((task) => [task.id, done(task)])),
+          }
+        }
+        function notify(message, error = false) {
+          const notice = document.getElementById('notice')
+          notice.textContent = message
+          notice.dataset.error = String(error)
+          notice.hidden = false
+        }
+        function persist() {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(payload()))
+            storageError = ''
+          } catch {
+            storageError = 'Changes are not saved in this browser. Export progress to keep a backup.'
+          }
+          refresh()
+        }
+        function el(tag, className, text) {
+          const element = document.createElement(tag)
+          if (className) element.className = className
+          if (text !== undefined) element.textContent = text
+          return element
+        }
+        function inline(text) {
+          const fragment = document.createDocumentFragment()
+          const tokens = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g
+          let cursor = 0
+          for (const match of text.matchAll(tokens)) {
+            fragment.append(document.createTextNode(text.slice(cursor, match.index)))
+            if (match[1]) {
+              const link = el('a', '', match[1])
+              link.href = match[2]
+              link.target = '_blank'
+              link.rel = 'noopener noreferrer'
+              fragment.append(link)
+            } else fragment.append(el(match[3] ? 'code' : 'strong', '', match[3] || match[4]))
+            cursor = match.index + match[0].length
+          }
+          fragment.append(document.createTextNode(text.slice(cursor)))
+          return fragment
+        }
+
+        for (const stage of data.stages) {
+          const card = el('section', 'stage-card')
+          card.id = `stage-${stage.number}`
+          card.setAttribute('aria-labelledby', `heading-${stage.number}`)
+          const heading = el('div', 'stage-heading')
+          const headingCopy = el('div')
+          headingCopy.append(el('span', 'stage-number', `Stage ${String(stage.number).padStart(2, '0')}`))
+          const title = el('h2', '', stage.title)
+          title.id = `heading-${stage.number}`
+          headingCopy.append(title, el('p', 'target', `Target: ${stage.target}`))
+          const count = el('span', 'stage-count')
+          heading.append(headingCopy, count)
+          const list = el('ul', 'tasks')
+          for (const task of stage.tasks) {
+            const item = el('li', 'task')
+            const label = el('label')
+            const checkbox = el('input')
+            checkbox.type = 'checkbox'
+            checkbox.id = task.id
+            const text = el('span', 'task-text')
+            text.append(inline(task.text))
+            label.append(checkbox, text)
+            item.append(label)
+            checkbox.addEventListener('change', () => {
+              overrides[task.id] = checkbox.checked
+              persist()
+            })
+            taskElements.set(task.id, { item, checkbox, search: `${stage.title} ${task.text}`.toLowerCase() })
+            list.append(item)
+          }
+          card.append(heading, list)
+          if (stage.notes.length) {
+            const notes = el('div', 'stage-notes')
+            for (const note of stage.notes) {
+              const paragraph = el('p')
+              paragraph.append(inline(note))
+              notes.append(paragraph)
+            }
+            card.append(notes)
+          }
+          const navLink = el('a')
+          navLink.href = `#stage-${stage.number}`
+          navLink.setAttribute('aria-label', `Stage ${stage.number}: ${stage.title}`)
+          navLink.append(
+            el('span', 'nav-number', String(stage.number).padStart(2, '0')),
+            el('span', 'nav-title', stage.title.split(/ — | and /)[0]),
+          )
+          navLink.addEventListener('click', () => {
+            search.value = ''
+            filter.value = 'all'
+            refresh()
+          })
+          document.getElementById('stage-nav').append(navLink)
+          document.getElementById('stages').append(card)
+          stageElements.set(stage.number, { card, count, navLink })
+        }
+
+        for (const extra of data.extras) {
+          const details = el('details')
+          details.append(el('summary', '', extra.title))
+          for (const paragraph of extra.paragraphs) {
+            const p = el('p')
+            p.append(inline(paragraph))
+            details.append(p)
+          }
+          if (extra.items.length) {
+            const list = el('ul')
+            for (const item of extra.items) {
+              const li = el('li')
+              li.append(inline(item))
+              list.append(li)
+            }
+            details.append(list)
+          }
+          document.getElementById('extras').append(details)
+        }
+
+        function refresh() {
+          const completed = tasks.filter(done).length
+          const percentage = tasks.length ? Math.round((completed / tasks.length) * 100) : 0
+          const query = search.value.trim().toLowerCase()
+          let finishedStages = 0
+          let visibleTasks = 0
+          for (const stage of data.stages) {
+            const view = stageElements.get(stage.number)
+            const stageDone = stage.tasks.filter(done).length
+            const complete = stageDone === stage.tasks.length
+            let visibleInStage = 0
+            for (const task of stage.tasks) {
+              const taskView = taskElements.get(task.id)
+              const checked = done(task)
+              const visible =
+                taskView.search.includes(query) &&
+                (filter.value === 'all' || (filter.value === 'completed' ? checked : !checked))
+              taskView.checkbox.checked = checked
+              taskView.item.classList.toggle('done', checked)
+              taskView.item.hidden = !visible
+              if (visible) visibleInStage++
+            }
+            view.card.hidden = !visibleInStage
+            view.count.textContent = `${stageDone} / ${stage.tasks.length}`
+            view.count.setAttribute('aria-label', `${stageDone} of ${stage.tasks.length} tasks complete`)
+            view.count.classList.toggle('complete', complete)
+            view.navLink.classList.toggle('complete', complete)
+            if (complete) finishedStages++
+            visibleTasks += visibleInStage
+          }
+          document.getElementById('percentage').textContent = `${percentage}%`
+          const progress = document.getElementById('overall-progress')
+          progress.value = completed
+          progress.max = tasks.length || 1
+          document.getElementById('task-progress').textContent =
+            `${completed} of ${tasks.length} tasks complete`
+          document.getElementById('stage-progress').textContent =
+            `${finishedStages} of ${data.stages.length} stages complete`
+          document.getElementById('visible-count').textContent =
+            `${visibleTasks} ${visibleTasks === 1 ? 'task' : 'tasks'} shown`
+          document.getElementById('empty').hidden = visibleTasks > 0
+          saveStatus.textContent = storageError || 'Progress saves automatically in this browser.'
+          saveStatus.dataset.error = String(Boolean(storageError))
+          document.querySelector('.local').textContent = storageError
+            ? 'Export progress to save'
+            : 'Saved on this browser'
+        }
+        search.addEventListener('input', refresh)
+        filter.addEventListener('change', refresh)
+        document.getElementById('export').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(payload(), null, 2)], { type: 'application/json' })
+          const url = URL.createObjectURL(blob)
+          const link = el('a')
+          link.href = url
+          link.download = `frame-roadmap-progress-${new Date().toISOString().slice(0, 10)}.json`
+          document.body.append(link)
+          link.click()
+          link.remove()
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+          notify(
+            'Progress exported. Keep the JSON file and import it to restore your checklist in another browser.',
+          )
+        })
+        const fileInput = document.getElementById('import-file')
+        document.getElementById('import').addEventListener('click', () => fileInput.click())
+        fileInput.addEventListener('change', async () => {
+          const file = fileInput.files[0]
+          if (!file) return
+          try {
+            if (file.size > 2 * 1024 * 1024) throw new Error('Choose a progress JSON file smaller than 2 MB.')
+            const imported = validateProgress(JSON.parse(await file.text()))
+            overrides = { ...overrides, ...imported }
+            persist()
+            notify(
+              `Imported progress for ${Object.keys(imported).length} tasks.${storageError ? ' Export a backup to keep these changes.' : ' Saved in this browser.'}`,
+            )
+          } catch (error) {
+            notify(
+              error instanceof SyntaxError
+                ? 'That file is not valid JSON. Choose an exported progress file.'
+                : error.message,
+              true,
+            )
+          } finally {
+            fileInput.value = ''
+          }
+        })
+        window.addEventListener('storage', (event) => {
+          if (event.key !== storageKey && event.key !== null) return
+          try {
+            overrides = event.newValue ? validateProgress(JSON.parse(event.newValue)) : {}
+            storageError = ''
+          } catch {
+            storageError = 'Could not read an update from another tab. Export your current progress.'
+          }
+          refresh()
+        })
+        refresh()
+      })()
+    </script>
+  </body>
+</html>
