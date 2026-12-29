@@ -1,0 +1,4 @@
+# Optional: only needed to regenerate the checked-in silent sample video.
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2
+
