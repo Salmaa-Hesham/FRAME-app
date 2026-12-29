@@ -1,0 +1,9 @@
+# Generate real lab credentials in ~/frame-stage1 on the VMs, not in this repository.
+*.key
+*.csr
+*.crt
+*.srl
+pki/
+logs/
+tmp/
+__pycache__/

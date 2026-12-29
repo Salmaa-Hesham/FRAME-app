@@ -1,0 +1,5 @@
+# Approved leaf-certificate policy for this lab CA.
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:frame.stage1.test

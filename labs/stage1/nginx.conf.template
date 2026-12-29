@@ -1,0 +1,58 @@
+# Replace the two IPv4 placeholders, then run with the dedicated user-owned prefix.
+# This is a standalone lab instance, not /etc/nginx/nginx.conf and not an Ingress Controller.
+worker_processes 1;
+pid logs/nginx.pid;
+error_log logs/error.log info;
+
+events {
+    worker_connections 128;
+}
+
+http {
+    access_log logs/access.log combined;
+    default_type text/plain;
+    types {
+        text/html html;
+    }
+
+    client_body_temp_path tmp/client;
+    proxy_temp_path tmp/proxy;
+    fastcgi_temp_path tmp/fastcgi;
+    uwsgi_temp_path tmp/uwsgi;
+    scgi_temp_path tmp/scgi;
+
+    server {
+        listen __EDGE_IP__:18080;
+        server_name frame.stage1.test;
+        return 308 https://frame.stage1.test:18443$request_uri;
+    }
+
+    server {
+        listen __EDGE_IP__:18443 ssl;
+        server_name frame.stage1.test;
+        ssl_certificate pki/server.crt;
+        ssl_certificate_key pki/server.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+
+        location = /healthz/ {
+            default_type application/json;
+            return 200 '{"lab":true,"component":"training-edge","alive":true}\n';
+        }
+
+        location /api/ {
+            # No URI suffix: preserve the original /api/... request path.
+            proxy_pass http://__API_IP__:18081;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_connect_timeout 2s;
+            proxy_read_timeout 5s;
+        }
+
+        location / {
+            root www;
+            index index.html;
+            try_files $uri $uri/ =404;
+        }
+    }
+}
